@@ -42,7 +42,7 @@ def deploy_and_relate(juju: Juju, charm: str) -> str:
             charm=MYSQL_SERVER_APP_NAME,
             app=MYSQL_SERVER_APP_NAME,
             base="ubuntu@26.04",
-            channel="8.4/edge",
+            channel="8.4/stable",
             config={"profile": "testing"},
             num_units=1,
             trust=True,

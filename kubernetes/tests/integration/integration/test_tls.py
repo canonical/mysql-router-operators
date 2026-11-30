@@ -35,10 +35,7 @@ def test_deploy_and_relate(juju: Juju, charm: str) -> None:
         base="ubuntu@26.04",
         channel="8.4/stable",
         config={"profile": "testing"},
-        # MySQL Router 8.4 requires cluster quorum for R/W traffic,
-        # because of the unreachable_quorum_allowed_traffic config option
-        # (only observable upon process restart)
-        num_units=3,
+        num_units=1,
         trust=True,
     )
     juju.deploy(

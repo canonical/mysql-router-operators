@@ -37,7 +37,7 @@ def test_external_connectivity_with_ha_cluster(juju: Juju, charm: str, ubuntu_ba
         charm=MYSQL_SERVER_APP_NAME,
         app=MYSQL_SERVER_APP_NAME,
         base=ubuntu_base,
-        channel="8.4/edge",
+        channel="8.4/stable",
         config={"profile": "testing"},
         num_units=1,
     )

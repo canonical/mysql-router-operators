@@ -31,7 +31,7 @@ def test_deploy_edge(juju: Juju, ubuntu_base: str) -> None:
         charm=MYSQL_SERVER_APP_NAME,
         app=MYSQL_SERVER_APP_NAME,
         base=ubuntu_base,
-        channel="8.4/edge",
+        channel="8.4/stable",
         config={"profile": "testing"},
         num_units=1,
     )

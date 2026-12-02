@@ -20,17 +20,122 @@ First, we will set up a cloud environment using [Multipass](https://multipass.ru
 
 ### Create a Multipass VM
 
-```{include} ../tutorial.md
-    :start-after: "<!--start:multipass-vm-->"
-    :end-before: "<!--end:multipass-vm-->"
+Multipass is a quick and easy way to launch virtual machines running Ubuntu. It uses the [cloud-init](https://cloud-init.io/) standard to install and configure all the necessary parts automatically.
+
+Install Multipass from the [snap store](https://snapcraft.io/multipass):
+
+```{terminal}
+:user: user
+:host: my-pc
+
+sudo snap install multipass
+```
+
+Spin up a new VM using [`multipass launch`](https://multipass.run/docs/launch-command) with the [charm-dev](https://github.com/canonical/multipass-blueprints/blob/main/v1/charm-dev.yaml) cloud-init configuration:
+
+```{terminal}
+:user: user
+:host: my-pc
+
+multipass launch --cpus 4 --memory 8G --disk 50G --name my-vm charm-dev
+```
+
+This may take several minutes if it's the first time you launch this VM.
+
+As soon as the new VM has started, access it:
+
+```{terminal}
+:user: user
+:host: my-pc
+
+multipass shell my-vm
+
+Welcome to Ubuntu 26.04.2 LTS (GNU/Linux 7.0.0-63-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+...
+```
+
+```{tip}
+All necessary components have been pre-installed inside VM already, like LXD, MicroK8s and Juju. The files `/var/log/cloud-init.log` and `/var/log/cloud-init-output.log` contain all low-level installation details.
 ```
 
 ### Set up Juju
 
-```{include} ../tutorial.md
-    :start-after: "<!--start:set-up-juju-->"
-    :end-before: "<!--end:set-up-juju-->"
+Since `my-vm` already has Juju, LXD and MicroK8s installed, we can go ahead and [bootstrap](https://documentation.ubuntu.com/juju/3.6/reference/juju-cli/list-of-juju-cli-commands/bootstrap/#details) a cloud. In this tutorial, we will use a local LXD [controller](https://documentation.ubuntu.com/juju/3.6/reference/controller/).
+
+We will call our new controller “overlord”, but you can give it any name you’d like:
+
+`````{tab-set}
+````{tab-item} VM
+:sync: vm
+
+```{terminal}
+:user: ubuntu
+:host: my-vm
+
+juju bootstrap localhost overlord
 ```
+````
+
+````{tab-item} K8s
+:sync: k8s
+
+```{terminal}
+:user: ubuntu
+:host: my-vm
+
+juju bootstrap microk8s overlord
+```
+````
+`````
+
+The controller can work with different [Juju models](https://juju.is/docs/juju/model). Set up a specific model for Charmed MySQL named `tutorial`:
+
+```{terminal}
+:user: ubuntu
+:host: my-vm
+
+juju add-model tutorial
+```
+
+You can now view the model you created by running the command [`juju status`](https://juju.is/docs/juju/juju-status).
+
+`````{tab-set}
+````{tab-item} VM
+:sync: vm
+
+```{terminal}
+:user: ubuntu
+:host: my-vm
+
+juju status
+
+Model     Controller  Cloud/Region         Version  SLA          Timestamp
+tutorial  overlord    localhost/localhost  3.6.13   unsupported  15:31:14+02:00
+
+Model "admin/tutorial" is empty.
+```
+````
+
+````{tab-item} K8s
+:sync: k8s
+
+```{terminal}
+:user: ubuntu
+:host: my-vm
+
+juju status
+
+Model     Controller  Cloud/Region         Version  SLA          Timestamp
+tutorial  overlord    microk8s/localhost   3.6.13   unsupported  15:31:14+02:00
+
+Model "admin/tutorial" is empty.
+```
+````
+`````
 
 ## Deploy Charmed MySQL and MySQL Router
 

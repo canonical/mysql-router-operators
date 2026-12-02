@@ -5,7 +5,7 @@
 
 Charmed MySQL Router should be should be upgraded before Charmed MySQL.
 
-Make sure to have a [Charmed MySQL backup](../../../how-to/back-up-and-restore/create-a-backup.md) of your data when running any type of upgrades.
+Make sure to have a [Charmed MySQL backup](https://canonical.com/data/mysql/docs/8.4/how-to/back-up-and-restore/create-a-backup/) of your data when running any type of upgrades.
 
 We strongly recommend to **NOT** perform any other extraordinary operations on Charmed MySQL cluster and/or MySQL Router, while upgrading.
 

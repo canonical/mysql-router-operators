@@ -11,4 +11,4 @@ If your application exists outside of Juju and can therefore not be deployed alo
 
 ## Encryption between MySQL Router and MySQL Server
 
-**TLS encryption is recommended between MySQL Router and MySQL server**. See [How to enable TLS on MySQL](../../how-to/tls/index.md).
+**TLS encryption is recommended between MySQL Router and MySQL server**. See [How to enable TLS on MySQL](https://canonical.com/data/mysql/docs/8.4/how-to/tls/).

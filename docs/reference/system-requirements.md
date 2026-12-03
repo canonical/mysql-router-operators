@@ -24,8 +24,6 @@ The following are the minimum software and hardware requirements to run Charmed 
 ```
 ````
 
-<!--TODO: mysql requires k8s 1.34+. Update?-->
-
 ## Hardware
 
 Make sure your machine meets the following requirements:

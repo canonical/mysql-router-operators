@@ -16,9 +16,12 @@ The legacy charm provided SQL endpoints `shared-db` (for the interface `mysql-sh
 
 **Note**: Please choose one endpoint to use. No need to relate all of them simultaneously!
 
-## Default track `latest/` vs. track `8.4/`
+## Track `latest/`
 
-The [default track](https://docs.openstack.org/charm-guide/yoga/project/charm-delivery.html) will be switched from the `latest` to `8.4` soon. This is to ensure all new deployments use a modern codebase. We strongly advise against using the latest track, since a future charm upgrade may result in a MySQL Router version incompatible with an integrated application. Track `8.4/` guarantees a major router version 8.4 deployment only. The track `latest/` will be closed after all applications migrated from reactive to the ops-based charm.
+We strongly advise against using the `latest` track, since a future charm upgrade may result in a MySQL Router version incompatible with an integrated application.
+Currently supported tracks (modern charm):
+* MySQL Router VM charm: `dpe/candidate` (equivalent to 8.0) and `8.4/stable`
+* MySQL Router K8s charm: `8.0/stable` and `8.4/stable`
 
 ## How to migrate to the modern charm
 

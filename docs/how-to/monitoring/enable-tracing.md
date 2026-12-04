@@ -98,10 +98,10 @@ Wait until the model settles. The following is an example of the `juju status --
     SAAS       Status  Store  URL
     tempo-k8s  active  uk8s   admin/cos.tempo-k8s
     
-    App             Version          Status  Scale  Charm           Channel      Rev  Exposed  Message
-    mysql           8.0.37-0ubun...  active      1  mysql           8.0/edge     253  no       
-    mysql-router    8.0.37-0ubun...  active      1  mysql-router    dpe/edge     216  no       
-    mysql-test-app  0.0.2            active      1  mysql-test-app  latest/edge   46  no       Last written value=54713
+    App             Version          Status  Scale  Charm           Channel        Rev  Exposed  Message
+    mysql           8.0.37-0ubun...  active      1  mysql           8.0/edge       253  no       
+    mysql-router    8.0.37-0ubun...  active      1  mysql-router    dpe/candidate  216  no       
+    mysql-test-app  0.0.2            active      1  mysql-test-app  latest/edge     46  no       Last written value=54713
     
     Unit               Workload  Agent  Machine  Public address  Ports           Message
     mysql-test-app/0*  active    idle   1        10.205.193.43                   Last written value=54713

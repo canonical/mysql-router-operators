@@ -21,7 +21,7 @@ Deploy MySQL and MySQL Router, and integrate them:
 :sync: vm
 
     juju deploy mysql --channel 8.0/stable
-    juju deploy mysql-router --channel dpe/edge
+    juju deploy mysql-router --channel dpe/candidate
     juju integrate mysql mysql-router
 ```
 ```{tab-item} K8s
@@ -56,9 +56,9 @@ Example output of `juju status --watch 1s` with a deployment in a local LXD clou
     Model  Controller  Cloud/Region         Version  SLA          Timestamp
     mysql  lxd         localhost/localhost  3.1.6    unsupported  11:57:33+02:00
 
-    App             Version          Status  Scale  Charm           Channel     Rev  Exposed  Message
-    mysql           8.0.34-0ubun...  active      1  mysql           8.0/stable  196  no
-    mysql-router    8.0.34-0ubun...  active      1  mysql-router    dpe/edge    119  no
+    App             Version          Status  Scale  Charm           Channel        Rev  Exposed  Message
+    mysql           8.0.34-0ubun...  active      1  mysql           8.0/stable     196  no
+    mysql-router    8.0.34-0ubun...  active      1  mysql-router    dpe/candidate  119  no
     mysql-test-app  0.0.2            active      1  mysql-test-app  stable       26  no
 
     Unit               Workload  Agent  Machine  Public address  Ports           Message

@@ -33,3 +33,14 @@ Charmed MySQL Router is an open-source project that welcomes community contribut
 ### Governance and policies
 
 * [Code of Conduct](https://ubuntu.com/community/code-of-conduct)
+
+```{toctree}
+:titlesonly:
+:hidden:
+
+Home <self>
+Tutorial <tutorial>
+How-to guides <how-to/index>
+Reference <reference/index>
+Explanation <explanation/index>
+```

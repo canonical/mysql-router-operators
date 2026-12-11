@@ -298,9 +298,9 @@ class RunningWorkload(Workload):
             "http_auth_backend:default_auth_backend.backend=file",
             "--conf-set-option",
             f"http_auth_backend:default_auth_backend.filename={self._container.rest_api_credentials_file.relative_to_container}",
-            "--conf-use-gr-notifications",
             "--conf-set-option",
-            "metadata_cache:bootstrap.ttl=5",
+            "metadata_cache:bootstrap.ttl=30",
+            "--conf-use-gr-notifications",
         ]
 
     def _bootstrap_router(self, *, event, tls: bool) -> None:

@@ -5,7 +5,7 @@ For more thorough, guided instructions on setting up your environment and deploy
 
 ## Set up a cloud
 
-To deploy via the **Juju CLI**, you need to first [bootstrap](https://juju.is/docs/juju/juju-bootstrap) a cloud controller and create a [model](https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/model/):
+To deploy via the **Juju CLI**, you need to first [bootstrap](https://canonical.com/juju/docs/juju-cli/latest/reference/juju-cli/list-of-juju-cli-commands/bootstrap/) a cloud controller and create a [model](https://canonical.com/juju/docs/juju-cli/latest/reference/model/):
 
 ```shell
 juju bootstrap <cloud name> <controller name>

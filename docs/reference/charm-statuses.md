@@ -5,7 +5,7 @@
 This is an work-in-progress article. Do **not** use it in production! Contact {ref}`Canonical Data Platform team <contacts>` if you are interested in the topic.
 ```
 
-The charm follows [standard Juju applications statuses](https://documentation.ubuntu.com/juju/3.6/reference/status/#application-status). Here you can find the expected end-users reaction on different statuses:
+The charm follows [standard Juju applications statuses](https://canonical.com/juju/docs/juju-cli/3.6/reference/status/#application-status). Here you can find the expected end-users reaction on different statuses:
 
 | Juju Status     | Message | Expectations | Actions |
 |-----------------|---------|--------------|---------|

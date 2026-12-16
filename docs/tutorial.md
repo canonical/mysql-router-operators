@@ -64,7 +64,7 @@ All necessary components have been pre-installed inside VM already, like LXD, Mi
 
 ### Set up Juju
 
-Since `my-vm` already has Juju, LXD and MicroK8s installed, we can go ahead and [bootstrap](https://documentation.ubuntu.com/juju/3.6/reference/juju-cli/list-of-juju-cli-commands/bootstrap/#details) a cloud. In this tutorial, we will use a local LXD [controller](https://documentation.ubuntu.com/juju/3.6/reference/controller/).
+Since `my-vm` already has Juju, LXD and MicroK8s installed, we can go ahead and [bootstrap](https://canonical.com/juju/docs/juju-cli/3.6/reference/juju-cli/list-of-juju-cli-commands/bootstrap/#details) a cloud. In this tutorial, we will use a local LXD [controller](https://canonical.com/juju/docs/juju-cli/3.6/reference/controller/).
 
 We will call our new controller “overlord”, but you can give it any name you’d like:
 
